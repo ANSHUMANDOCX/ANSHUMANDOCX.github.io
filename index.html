@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anshuman — anshumandocx.xyz</title>
+  <meta name="description" content="Anshuman — Developer & Builder. Hardware, firmware, and software projects.">
+  <meta property="og:title" content="Anshuman — anshumandocx.xyz">
+  <meta property="og:description" content="Developer & Builder. Hardware, firmware, and software projects.">
+  <meta property="og:url" content="https://anshumandocx.xyz">
+  <link rel="canonical" href="https://anshumandocx.xyz">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f8f8f6;
+      --text: #111110;
+      --text-muted: #6b6b67;
+      --text-hint: #a5a5a0;
+      --border: rgba(0,0,0,0.12);
+      --border-mid: rgba(0,0,0,0.22);
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --bg2: #1a1a18;
+        --text: #f0efeb;
+        --text-muted: #9c9c97;
+        --text-hint: #5e5e5a;
+        --border: rgba(255,255,255,0.1);
+        --border-mid: rgba(255,255,255,0.2);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.25rem 0 2.75rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-name { font-family: 'DM Serif Display', serif; font-size: 18px; }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero { padding: 5.5rem 0 4.5rem; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--text-hint); margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(42px, 7vw, 62px);
+      line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--text-muted); }
+    .hero p {
+      font-size: 16px; color: var(--text-muted); max-width: 460px;
+      line-height: 1.75; margin-bottom: 2.5rem;
+    }
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      display: inline-block; padding: 10px 26px;
+      background: var(--text); color: var(--bg);
+      font-size: 13px; font-weight: 500; border-radius: var(--radius);
+      text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.82; }
+    .btn-ghost {
+      display: inline-block; padding: 10px 26px;
+      border: 0.5px solid var(--border-mid); color: var(--text);
+      font-size: 13px; font-weight: 400; border-radius: var(--radius);
+      text-decoration: none; transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: var(--bg2); }
+
+    /* SECTIONS */
+    section { padding: 4rem 0; border-top: 0.5px solid var(--border); }
+    .section-label {
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--text-hint); margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+    .about-text { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+    .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stat { border-top: 0.5px solid var(--border); padding-top: 1rem; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 38px; letter-spacing: -1.5px; }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.2px; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-card {
+      border: 0.5px solid var(--border); border-radius: var(--radius-lg);
+      padding: 1.75rem; transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--border-mid); }
+    .project-tag {
+      display: inline-block; font-size: 10px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text-hint); margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'DM Serif Display', serif; font-size: 22px;
+      margin-bottom: 0.75rem; line-height: 1.2;
+    }
+    .project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.5rem; }
+    .project-link {
+      font-size: 12px; color: var(--text-muted); text-decoration: none;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      border-bottom: 0.5px solid var(--border-mid); padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--text); }
+    .project-placeholder {
+      border: 0.5px dashed var(--border); border-radius: var(--radius-lg);
+      padding: 1.75rem; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; min-height: 200px;
+    }
+
+    /* SKILLS */
+    .skills-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .skill-pill {
+      padding: 7px 18px; border: 0.5px solid var(--border);
+      border-radius: 100px; font-size: 13px; color: var(--text-muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-pill:hover { border-color: var(--border-mid); color: var(--text); }
+
+    /* CONTACT */
+    .contact-block { max-width: 560px; }
+    .contact-title {
+      font-family: 'DM Serif Display', serif; font-size: 40px;
+      letter-spacing: -0.8px; margin-bottom: 1rem;
+    }
+    .contact-text { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem; }
+    .contact-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .contact-link {
+      font-size: 13px; text-decoration: none; color: var(--text);
+      letter-spacing: 0.3px; display: flex; align-items: center; gap: 7px;
+      border-bottom: 0.5px solid var(--border-mid); padding-bottom: 3px;
+      transition: opacity 0.2s;
+    }
+    .contact-link:hover { opacity: 0.7; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 0; border-top: 0.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer span { font-size: 12px; color: var(--text-hint); }
+
+    @media (max-width: 600px) {
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      nav { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <nav>
+    <span class="nav-name">Anshuman</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">Developer &amp; Builder</p>
+    <h1>Making things<br><em>that work.</em></h1>
+    <p>I build thoughtful hardware and software projects — from custom macropads to digital tools. Based in India, always learning.</p>
+    <div class="btn-row">
+      <a href="https://github.com/ANSHUMANDOCX" target="_blank" rel="noopener" class="btn-primary">View GitHub</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <p class="about-text">I'm a developer who enjoys building things from scratch — both physical and digital. My work spans hardware prototyping, firmware, and web development. I care about clean design, functional code, and sharing what I make openly.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">01+</div>
+          <div class="stat-label">Hardware projects shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Hours spent iterating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">OSS</div>
+          <div class="stat-label">All projects open source</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">Hardware · Firmware</span>
+        <h3 class="project-title">Macropad V2</h3>
+        <p class="project-desc">A custom-built macropad — second revision. Designed for ergonomics, programmability, and a clean aesthetic.</p>
+        <a class="project-link" href="https://github.com/ANSHUMANDOCX/Macropad_V2" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="project-placeholder">
+        <span class="project-tag">Coming soon</span>
+        <p class="project-desc" style="margin:0">Next project in progress...</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-row">
+      <span class="skill-pill">C / C++</span>
+      <span class="skill-pill">Firmware</span>
+      <span class="skill-pill">PCB Design</span>
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">HTML / CSS</span>
+      <span class="skill-pill">Git &amp; GitHub</span>
+      <span class="skill-pill">Linux</span>
+      <span class="skill-pill">3D Printing</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-block">
+      <p class="section-label">Contact</p>
+      <h2 class="contact-title">Let's build something.</h2>
+      <p class="contact-text">Interested in collaborating, have a question, or just want to say hi? I'm always open to a good conversation.</p>
+      <div class="contact-links">
+        <a href="https://github.com/ANSHUMANDOCX" class="contact-link" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <!-- Add your email below -->
+        <!-- <a href="mailto:your@email.com" class="contact-link">Email</a> -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Anshuman · 2025</span>
+    <span>anshumandocx.xyz</span>
+  </footer>
+
+</div>
+</body>
+</html>
