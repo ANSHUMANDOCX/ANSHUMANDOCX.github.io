@@ -1,280 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Anshuman — anshumandocx.xyz</title>
-  <meta name="description" content="Anshuman — Developer & Builder. Hardware, firmware, and software projects.">
-  <meta property="og:title" content="Anshuman — anshumandocx.xyz">
-  <meta property="og:description" content="Developer & Builder. Hardware, firmware, and software projects.">
-  <meta property="og:url" content="https://anshumandocx.xyz">
-  <link rel="canonical" href="https://anshumandocx.xyz">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshuman — Hardware Engineer & Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c0b;
+    --bg2: #0d1210;
+    --bg3: #111816;
+    --surface: #141c19;
+    --surface2: #1a2620;
+    --border: #1b2d24;
+    --border2: #233830;
+    --accent: #00e676;
+    --accent2: #00b248;
+    --accent3: #007a36;
+    --accent-dim: rgba(0,230,118,0.07);
+    --text: #cce4d8;
+    --text2: #7aa08c;
+    --text3: #436b55;
+    --text4: #2a4436;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,230,118,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,230,118,0.035) 1px, transparent 1px);
+    background-size: 48px 48px; pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 35% at 5% 15%, rgba(0,230,118,0.045) 0%, transparent 55%),
+      radial-gradient(ellipse 35% 55% at 95% 85%, rgba(0,178,72,0.035) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+  * { position: relative; z-index: 1; }
 
-    :root {
-      --bg: #ffffff;
-      --bg2: #f8f8f6;
-      --text: #111110;
-      --text-muted: #6b6b67;
-      --text-hint: #a5a5a0;
-      --border: rgba(0,0,0,0.12);
-      --border-mid: rgba(0,0,0,0.22);
-      --radius: 10px;
-      --radius-lg: 14px;
-    }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 56px;
+    background: rgba(8,12,11,0.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.08em; text-decoration: none; }
+  .nav-logo span { color: var(--text3); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 11px; color: var(--text3); text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111110;
-        --bg2: #1a1a18;
-        --text: #f0efeb;
-        --text-muted: #9c9c97;
-        --text-hint: #5e5e5a;
-        --border: rgba(255,255,255,0.1);
-        --border-mid: rgba(255,255,255,0.2);
-      }
-    }
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 2.5rem 4rem; max-width: 1120px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--accent); }
+  .hero-name { font-family: var(--display); font-size: clamp(72px, 11vw, 150px); line-height: 0.88; letter-spacing: 0.02em; color: var(--text); margin-bottom: 0.6rem; }
+  .hero-name .hi { color: var(--accent); }
+  .hero-sub { font-family: var(--mono); font-size: clamp(13px, 1.8vw, 17px); color: var(--text2); letter-spacing: 0.06em; margin-bottom: 2rem; }
+  .hero-desc { max-width: 540px; color: var(--text2); font-size: 15px; line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 11px 26px; border: 1px solid; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+  .btn-ghost { background: transparent; color: var(--accent); border-color: var(--border2); }
+  .btn-ghost:hover { border-color: var(--accent); background: var(--accent-dim); }
+  .hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: var(--display); font-size: 40px; color: var(--accent); line-height: 1; display: block; }
+  .stat-label { font-family: var(--mono); font-size: 10px; color: var(--text4); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; display: block; }
 
-    html { scroll-behavior: smooth; }
+  section { max-width: 1120px; margin: 0 auto; padding: 6rem 2.5rem; }
+  .sec-header { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 3.5rem; }
+  .sec-num { font-family: var(--mono); font-size: 11px; color: var(--accent3); letter-spacing: 0.2em; }
+  .sec-title { font-family: var(--display); font-size: clamp(34px, 5vw, 58px); letter-spacing: 0.05em; color: var(--text); line-height: 1; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 580px) { .projects-grid { grid-template-columns: 1fr; } }
 
-    .container { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+  .proj-card { background: var(--surface); padding: 1.75rem; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: background 0.2s; }
+  .proj-card:hover { background: var(--surface2); }
+  .proj-card:hover .proj-arrow { transform: translate(3px,-3px); color: var(--accent); }
+  .proj-type { font-family: var(--mono); font-size: 10px; color: var(--accent3); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1rem; }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .proj-name { font-family: var(--display); font-size: 24px; letter-spacing: 0.04em; color: var(--text); line-height: 1.1; }
+  .proj-arrow { font-size: 16px; color: var(--text4); transition: all 0.2s; flex-shrink: 0; padding-top: 3px; }
+  .proj-wip { font-family: var(--mono); font-size: 9px; color: var(--accent2); letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid rgba(0,178,72,0.35); padding: 2px 7px; margin-bottom: 0.75rem; display: inline-block; }
+  .proj-desc { font-size: 13px; color: var(--text2); line-height: 1.65; font-weight: 300; margin-bottom: 1.25rem; flex: 1; }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { font-family: var(--mono); font-size: 10px; padding: 3px 8px; border: 1px solid var(--border2); color: var(--text4); letter-spacing: 0.08em; text-transform: uppercase; }
+  .tag-hi { border-color: rgba(0,230,118,0.25); color: var(--accent3); background: rgba(0,230,118,0.05); }
 
-    /* NAV */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2.25rem 0 2.75rem;
-      border-bottom: 0.5px solid var(--border);
-    }
-    .nav-name { font-family: 'DM Serif Display', serif; font-size: 18px; }
-    .nav-links { display: flex; gap: 2.5rem; }
-    .nav-links a {
-      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
-      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
+  .active-build { margin-top: 1px; background: var(--surface); border: 1px solid var(--border); border-top: 0; padding: 1.5rem 1.75rem; display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+  .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: middle; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:.5} }
 
-    /* HERO */
-    .hero { padding: 5.5rem 0 4.5rem; }
-    .eyebrow {
-      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-      color: var(--text-hint); margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(42px, 7vw, 62px);
-      line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 1.5rem;
-    }
-    .hero h1 em { font-style: italic; color: var(--text-muted); }
-    .hero p {
-      font-size: 16px; color: var(--text-muted); max-width: 460px;
-      line-height: 1.75; margin-bottom: 2.5rem;
-    }
-    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-    .btn-primary {
-      display: inline-block; padding: 10px 26px;
-      background: var(--text); color: var(--bg);
-      font-size: 13px; font-weight: 500; border-radius: var(--radius);
-      text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.82; }
-    .btn-ghost {
-      display: inline-block; padding: 10px 26px;
-      border: 0.5px solid var(--border-mid); color: var(--text);
-      font-size: 13px; font-weight: 400; border-radius: var(--radius);
-      text-decoration: none; transition: background 0.2s;
-    }
-    .btn-ghost:hover { background: var(--bg2); }
+  .skills-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--border); }
+  .skill-cell { background: var(--surface); padding: 1.5rem 1.75rem; }
+  .skill-name { font-family: var(--mono); font-size: 12px; color: var(--text); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .skill-desc { font-size: 13px; color: var(--text3); line-height: 1.5; font-weight: 300; }
+  .skill-bar-wrap { margin-top: 1rem; height: 2px; background: var(--border2); }
+  .skill-bar { height: 100%; background: var(--accent); width: 0; transition: width 1.4s cubic-bezier(0.4,0,0.2,1); }
 
-    /* SECTIONS */
-    section { padding: 4rem 0; border-top: 0.5px solid var(--border); }
-    .section-label {
-      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-      color: var(--text-hint); margin-bottom: 2.5rem;
-    }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .about-terminal { background: var(--surface); border: 1px solid var(--border2); font-family: var(--mono); font-size: 12.5px; }
+  .term-bar { background: var(--bg3); padding: 9px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dr { background: #ff5f57; } .dy { background: #ffbd2e; } .dg { background: #28c840; }
+  .term-body { padding: 1.25rem; line-height: 1.85; }
+  .tp { color: var(--accent); } .tc { color: var(--text); } .to { color: var(--text2); }
+  .tm { color: var(--text3); } .tv { color: #ffd580; } .ts { color: #80d4c0; }
+  .cursor { display: inline-block; width: 8px; height: 13px; background: var(--accent); vertical-align: middle; animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .about-text p { color: var(--text2); font-size: 15px; line-height: 1.8; margin-bottom: 1.25rem; font-weight: 300; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; margin-top: 2rem; }
+  .contact-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text2); font-family: var(--mono); font-size: 12px; padding: 10px 14px; border: 1px solid var(--border); transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
 
-    /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
-    .about-text { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
-    .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
-    .stat { border-top: 0.5px solid var(--border); padding-top: 1rem; }
-    .stat-num { font-family: 'DM Serif Display', serif; font-size: 38px; letter-spacing: -1.5px; }
-    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.2px; }
+  footer { border-top: 1px solid var(--border); padding: 2.5rem; max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .foot-left { font-family: var(--mono); font-size: 11px; color: var(--text4); letter-spacing: 0.08em; }
+  .foot-left a { color: var(--accent2); text-decoration: none; }
+  .foot-right { font-family: var(--mono); font-size: 11px; color: var(--text4); letter-spacing: 0.1em; }
 
-    /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .project-card {
-      border: 0.5px solid var(--border); border-radius: var(--radius-lg);
-      padding: 1.75rem; transition: border-color 0.2s;
-    }
-    .project-card:hover { border-color: var(--border-mid); }
-    .project-tag {
-      display: inline-block; font-size: 10px; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--text-hint); margin-bottom: 1rem;
-    }
-    .project-title {
-      font-family: 'DM Serif Display', serif; font-size: 22px;
-      margin-bottom: 0.75rem; line-height: 1.2;
-    }
-    .project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.5rem; }
-    .project-link {
-      font-size: 12px; color: var(--text-muted); text-decoration: none;
-      letter-spacing: 0.5px; text-transform: uppercase;
-      border-bottom: 0.5px solid var(--border-mid); padding-bottom: 2px;
-      transition: color 0.2s;
-    }
-    .project-link:hover { color: var(--text); }
-    .project-placeholder {
-      border: 0.5px dashed var(--border); border-radius: var(--radius-lg);
-      padding: 1.75rem; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; text-align: center; min-height: 200px;
-    }
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade.on { opacity: 1; transform: translateY(0); }
+  .d1{transition-delay:.05s} .d2{transition-delay:.1s} .d3{transition-delay:.15s}
+  .d4{transition-delay:.2s} .d5{transition-delay:.25s} .d6{transition-delay:.3s}
 
-    /* SKILLS */
-    .skills-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .skill-pill {
-      padding: 7px 18px; border: 0.5px solid var(--border);
-      border-radius: 100px; font-size: 13px; color: var(--text-muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .skill-pill:hover { border-color: var(--border-mid); color: var(--text); }
-
-    /* CONTACT */
-    .contact-block { max-width: 560px; }
-    .contact-title {
-      font-family: 'DM Serif Display', serif; font-size: 40px;
-      letter-spacing: -0.8px; margin-bottom: 1rem;
-    }
-    .contact-text { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem; }
-    .contact-links { display: flex; gap: 2rem; flex-wrap: wrap; }
-    .contact-link {
-      font-size: 13px; text-decoration: none; color: var(--text);
-      letter-spacing: 0.3px; display: flex; align-items: center; gap: 7px;
-      border-bottom: 0.5px solid var(--border-mid); padding-bottom: 3px;
-      transition: opacity 0.2s;
-    }
-    .contact-link:hover { opacity: 0.7; }
-
-    /* FOOTER */
-    footer {
-      padding: 2rem 0; border-top: 0.5px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    footer span { font-size: 12px; color: var(--text-hint); }
-
-    @media (max-width: 600px) {
-      .about-grid, .projects-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 38px; }
-      nav { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
-    }
-  </style>
+  @media (max-width: 580px) {
+    nav { padding: 0 1.25rem; } .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; } .hero { padding: 90px 1.25rem 3rem; }
+    footer { padding: 2rem 1.25rem; }
+  }
+</style>
 </head>
 <body>
-<div class="container">
 
-  <nav>
-    <span class="nav-name">Anshuman</span>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+<nav>
+  <a href="#" class="nav-logo">ANSHUMANDOCX<span>.xyz</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://github.com/ANSHUMANDOCX" target="_blank">GitHub ↗</a></li>
+    <li><a href="https://www.linkedin.com/in/anshuman-tripathy7" target="_blank">LinkedIn ↗</a></li>
+  </ul>
+</nav>
 
-  <section class="hero">
-    <p class="eyebrow">Developer &amp; Builder</p>
-    <h1>Making things<br><em>that work.</em></h1>
-    <p>I build thoughtful hardware and software projects — from custom macropads to digital tools. Based in India, always learning.</p>
-    <div class="btn-row">
-      <a href="https://github.com/ANSHUMANDOCX" target="_blank" rel="noopener" class="btn-primary">View GitHub</a>
-      <a href="#contact" class="btn-ghost">Get in touch</a>
-    </div>
-  </section>
-
-  <section id="about">
-    <p class="section-label">About</p>
-    <div class="about-grid">
-      <p class="about-text">I'm a developer who enjoys building things from scratch — both physical and digital. My work spans hardware prototyping, firmware, and web development. I care about clean design, functional code, and sharing what I make openly.</p>
-      <div class="about-stats">
-        <div class="stat">
-          <div class="stat-num">01+</div>
-          <div class="stat-label">Hardware projects shipped</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Hours spent iterating</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">OSS</div>
-          <div class="stat-label">All projects open source</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <p class="section-label">Projects</p>
-    <div class="projects-grid">
-      <div class="project-card">
-        <span class="project-tag">Hardware · Firmware</span>
-        <h3 class="project-title">Macropad V2</h3>
-        <p class="project-desc">A custom-built macropad — second revision. Designed for ergonomics, programmability, and a clean aesthetic.</p>
-        <a class="project-link" href="https://github.com/ANSHUMANDOCX/Macropad_V2" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="project-placeholder">
-        <span class="project-tag">Coming soon</span>
-        <p class="project-desc" style="margin:0">Next project in progress...</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <p class="section-label">Skills</p>
-    <div class="skills-row">
-      <span class="skill-pill">C / C++</span>
-      <span class="skill-pill">Firmware</span>
-      <span class="skill-pill">PCB Design</span>
-      <span class="skill-pill">Python</span>
-      <span class="skill-pill">HTML / CSS</span>
-      <span class="skill-pill">Git &amp; GitHub</span>
-      <span class="skill-pill">Linux</span>
-      <span class="skill-pill">3D Printing</span>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-block">
-      <p class="section-label">Contact</p>
-      <h2 class="contact-title">Let's build something.</h2>
-      <p class="contact-text">Interested in collaborating, have a question, or just want to say hi? I'm always open to a good conversation.</p>
-      <div class="contact-links">
-        <a href="https://github.com/ANSHUMANDOCX" class="contact-link" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          GitHub
-        </a>
-        <!-- Add your email below -->
-        <!-- <a href="mailto:your@email.com" class="contact-link">Email</a> -->
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>Anshuman · 2025</span>
-    <span>anshumandocx.xyz</span>
-  </footer>
-
+<div class="hero">
+  <div class="hero-eyebrow fade">Hardware Engineer & Builder</div>
+  <h1 class="hero-name fade d1">ANSHUMAN<br><span class="hi">TRIPATHY</span></h1>
+  <p class="hero-sub fade d2">PCB Design · Embedded Systems · IoT · RF · Power Electronics</p>
+  <p class="hero-desc fade d3">I build things that exist in the physical world — custom PCBs, embedded firmware, power electronics, and RF systems. Every project starts in KiCad and ends with something that actually works.</p>
+  <div class="hero-cta fade d4">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="https://github.com/ANSHUMANDOCX" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/anshuman-tripathy7" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+  </div>
+  <div class="hero-stats fade d5">
+    <div><span class="stat-num">6+</span><span class="stat-label">Hardware Projects</span></div>
+    <div><span class="stat-num">KiCad</span><span class="stat-label">PCB Design</span></div>
+    <div><span class="stat-num">ESP32</span><span class="stat-label">+ STM32 + AVR</span></div>
+    <div><span class="stat-num">433</span><span class="stat-label">MHz LoRa</span></div>
+  </div>
 </div>
+
+<section id="projects">
+  <div class="sec-header fade">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">PROJECTS</h2>
+    <span class="sec-line"></span>
+  </div>
+
+  <div class="projects-grid">
+
+    <a href="https://github.com/ANSHUMANDOCX/Macropad_V2" target="_blank" class="proj-card fade d1">
+      <div class="proj-type">Hardware · PCB · Firmware · Built</div>
+      <div class="proj-top"><div class="proj-name">Macropad V2</div><span class="proj-arrow">↗</span></div>
+      <p class="proj-desc">Fully custom 20-key macropad with 2 rotary encoders, 2 analog slide potentiometers, 0.91" OLED display, and WS2812B RGB underglow. Designed in KiCad, assembled by hand, running KMK CircuitPython firmware. MIDI-capable. Full build video available.</p>
+      <div class="proj-stack">
+        <span class="tag tag-hi">RP2040</span><span class="tag tag-hi">KiCad</span>
+        <span class="tag">KMK Firmware</span><span class="tag">CircuitPython</span>
+        <span class="tag">WS2812B</span><span class="tag">SSD1306</span><span class="tag">JLCPCB</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ANSHUMANDOCX/ESP32-Touch-Hub" target="_blank" class="proj-card fade d2">
+      <div class="proj-type">Hardware · ESP32-S3 · PCB · Touch UI</div>
+      <div class="proj-top"><div class="proj-name">ESP32 Touch Hub</div><span class="proj-arrow">↗</span></div>
+      <div class="proj-wip">In Progress</div>
+      <p class="proj-desc">ESP32-S3 based smart hub with 3.5" ILI9488 SPI touch display, onboard SD card, 1800mAh LiPo with USB-C load-sharing charging (MCP73833), buzzer, and tactile buttons. Central controller for multiple ESP32 projects from one touch interface.</p>
+      <div class="proj-stack">
+        <span class="tag tag-hi">ESP32-S3</span><span class="tag tag-hi">ILI9488 TFT</span>
+        <span class="tag">MCP73833</span><span class="tag">MT3608</span>
+        <span class="tag">C++ / C</span><span class="tag">KiCad</span><span class="tag">LiPo</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ANSHUMANDOCX/Desk-Display" target="_blank" class="proj-card fade d3">
+      <div class="proj-type">Hardware · E-Ink · WiFi · Built</div>
+      <div class="proj-top"><div class="proj-name">Desk Display</div><span class="proj-arrow">↗</span></div>
+      <p class="proj-desc">Desk-side display built around a SEEKINK 5.83" E-Ink panel and ESP32 WROOM. Fetches time and date over WiFi via NTP. To-do list updated via a web server hosted on the ESP32. USB-C powered with onboard CH343P UART programmer. Has 1 fork.</p>
+      <div class="proj-stack">
+        <span class="tag tag-hi">ESP32</span><span class="tag tag-hi">E-Ink 5.83"</span>
+        <span class="tag">CH343P</span><span class="tag">NTP WiFi</span>
+        <span class="tag">C++</span><span class="tag">KiCad</span><span class="tag">RT9193</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ANSHUMANDOCX/Home-Automation" target="_blank" class="proj-card fade d4">
+      <div class="proj-type">Hardware · IoT · PCB · Mains Power</div>
+      <div class="proj-top"><div class="proj-name">Home Automation</div><span class="proj-arrow">↗</span></div>
+      <p class="proj-desc">6-channel relay control module with ESP32-S3 and BME280 for real-time temperature, humidity, and pressure monitoring. Web-controlled with physical switch support. Onboard HLK-20M05 20W AC-DC converter for direct mains installation.</p>
+      <div class="proj-stack">
+        <span class="tag tag-hi">ESP32-S3</span><span class="tag tag-hi">6× Relay</span>
+        <span class="tag">BME280</span><span class="tag">HLK-20M05</span>
+        <span class="tag">Web Server</span><span class="tag">C++</span><span class="tag">KiCad</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ANSHUMANDOCX/Spot-Welder-with-MCU" target="_blank" class="proj-card fade d5">
+      <div class="proj-type">Hardware · Power Electronics · AVR</div>
+      <div class="proj-top"><div class="proj-name">Spot Welder + MCU</div><span class="proj-arrow">↗</span></div>
+      <p class="proj-desc">MOSFET-based spot welder for 18650 battery packs, capable of ~400A pulse current via IRFB7430 MOSFETs and MCP1407 gate driver. ATmega328P MCU with OLED display and rotary encoder for pulse timing. Dual-PCB design with aluminum bus bars for high-current paths.</p>
+      <div class="proj-stack">
+        <span class="tag tag-hi">IRFB7430</span><span class="tag tag-hi">ATmega328P</span>
+        <span class="tag">MCP1407</span><span class="tag">~400A Pulse</span>
+        <span class="tag">C++ / C</span><span class="tag">KiCad</span><span class="tag">12V Lead Acid</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/ANSHUMANDOCX/USB-C-AUDIO-HUB" target="_blank" class="proj-card fade d6">
+      <div class="proj-type">Hardware · USB · Audio · No Firmware</div>
+      <div class="proj-top"><div class="proj-name">USB-C Audio Hub</div><span class="proj-arrow">↗</span></div>
+      <p class="proj-desc">Driverless USB-C hub combining 3 downstream USB-C ports with a full-speed USB audio interface. PCM2912A provides stereo DAC output and mic input via TRRS jack with a physical mute switch. SL2.1A handles USB hub logic. Plug-and-play on Windows and Linux.</p>
+      <div class="proj-stack">
+        <span class="tag tag-hi">PCM2912A</span><span class="tag tag-hi">SL2.1A</span>
+        <span class="tag">USB 2.0</span><span class="tag">TRRS Audio</span>
+        <span class="tag">No Firmware</span><span class="tag">KiCad</span><span class="tag">JLCPCB</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="active-build fade">
+    <div style="flex-shrink:0;">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.5rem;">
+        <span class="live-dot"></span>Active Build
+      </div>
+      <div style="font-family:var(--display);font-size:22px;letter-spacing:0.04em;color:var(--text);">LoRa Walkie-Talkie</div>
+    </div>
+    <div style="flex:1;min-width:200px;">
+      <p style="font-size:13px;color:var(--text2);font-weight:300;line-height:1.65;">STM32F411RET6 + SX1278 Ra-02 (433MHz) long-range voice communicator. MAX9814 mic amplifier, MAX98357A I2S audio output, 18650 cell with TP4056 charging, MIC5219-3.3 LDO regulation. Full PCB designed in KiCad.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-self:center;">
+      <span class="tag tag-hi">STM32F411</span><span class="tag tag-hi">SX1278 LoRa</span>
+      <span class="tag">MAX9814</span><span class="tag">MAX98357A</span>
+      <span class="tag">18650 LiPo</span><span class="tag">KiCad</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-header fade">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">SKILLS</h2>
+    <span class="sec-line"></span>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-cell fade d1">
+      <div class="skill-name">PCB Design</div>
+      <div class="skill-desc">KiCad schematic capture, layout, DRC, Gerber export. JLCPCB / ALLPCB fabrication. SMD and through-hole mixed designs.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="85%"></div></div>
+    </div>
+    <div class="skill-cell fade d2">
+      <div class="skill-name">Embedded C/C++</div>
+      <div class="skill-desc">STM32 HAL/LL, ATmega328P bare-metal, ESP32 Arduino framework. SPI, I2C, I2S, UART peripheral drivers.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="75%"></div></div>
+    </div>
+    <div class="skill-cell fade d3">
+      <div class="skill-name">Power Electronics</div>
+      <div class="skill-desc">LDO regulators, MOSFET switching, LiPo charge ICs (TP4056, MCP73833), load-sharing circuits, AC-DC modules.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="72%"></div></div>
+    </div>
+    <div class="skill-cell fade d4">
+      <div class="skill-name">RF & Wireless</div>
+      <div class="skill-desc">LoRa SX1278 (433MHz), WiFi and BT via ESP32. Antenna selection, impedance matching fundamentals.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="65%"></div></div>
+    </div>
+    <div class="skill-cell fade d5">
+      <div class="skill-name">CircuitPython</div>
+      <div class="skill-desc">KMK firmware, custom USB HID, sensor driver development. RP2040 and ESP32 targets.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="70%"></div></div>
+    </div>
+    <div class="skill-cell fade d6">
+      <div class="skill-name">3D CAD & Print</div>
+      <div class="skill-desc">Enclosures and mounting hardware for electronics builds. Bambu Lab A1 Mini for rapid prototyping iterations.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="58%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-header fade">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">ABOUT</h2>
+    <span class="sec-line"></span>
+  </div>
+  <div class="about-grid">
+    <div>
+      <div class="about-terminal fade">
+        <div class="term-bar">
+          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+        </div>
+        <div class="term-body">
+          <div><span class="tp">~$</span> <span class="tc">cat profile.json</span></div><br>
+          <div><span class="tm">{</span></div>
+          <div>&nbsp;&nbsp;<span class="to">"name":</span> <span class="ts">"Anshuman Tripathy"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="to">"domain":</span> <span class="ts">"anshumandocx.xyz"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="to">"focus":</span> <span class="ts">"Hardware Engineering"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="to">"tools":</span> [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"KiCad"</span>, <span class="ts">"STM32"</span>, <span class="ts">"ESP32"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"AVR"</span>, <span class="ts">"C/C++"</span>, <span class="ts">"LoRa"</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;<span class="to">"community":</span> <span class="ts">"Hackclub"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="to">"github":</span> <span class="tv">"ANSHUMANDOCX"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="to">"linkedin":</span> <span class="tv">"anshuman-tripathy7"</span></div>
+          <div><span class="tm">}</span></div><br>
+          <div><span class="tp">~$</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text fade d2">
+      <p>I'm a hardware engineer and maker who builds complete systems — from schematic to finished product. My work spans PCB design, embedded firmware, power electronics, and RF communications.</p>
+      <p>My projects range from a <strong>custom 20-key macropad</strong> with RGB LEDs and MIDI support, to a <strong>mains-connected 6-channel home automation module</strong>, to a <strong>MOSFET spot welder</strong> capable of 400A pulse current. Each one is fully designed in KiCad, built by hand, and documented on GitHub.</p>
+      <p>I'm currently working on an <strong>STM32-based LoRa walkie-talkie</strong> and an <strong>ESP32-S3 smart hub</strong> with a 3.5" touch display. I participate in <strong>Hackclub</strong> programs and enjoy the maker community.</p>
+      <div class="contact-links">
+        <a href="https://github.com/ANSHUMANDOCX" target="_blank" class="contact-link">
+          <span>⌥</span> github.com/ANSHUMANDOCX
+        </a>
+        <a href="https://www.linkedin.com/in/anshuman-tripathy7" target="_blank" class="contact-link">
+          <span>◈</span> linkedin.com/in/anshuman-tripathy7
+        </a>
+        <a href="https://www.youtube.com/watch?v=xv3dVZbxnYk" target="_blank" class="contact-link">
+          <span>▶</span> Macropad V2 — Build Video
+        </a>
+        <a href="https://anshumandocx.xyz" class="contact-link">
+          <span>◎</span> anshumandocx.xyz
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-left">
+    <a href="https://anshumandocx.xyz">anshumandocx.xyz</a> &nbsp;·&nbsp;
+    <a href="https://github.com/ANSHUMANDOCX">github.com/ANSHUMANDOCX</a>
+  </div>
+  <div class="foot-right">ANSHUMAN TRIPATHY · 2025</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        const bar = e.target.querySelector('.skill-bar');
+        if (bar) setTimeout(() => bar.style.width = bar.dataset.w, 250);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
 </body>
 </html>
